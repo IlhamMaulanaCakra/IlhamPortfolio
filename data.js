@@ -7,8 +7,9 @@
  *    Jika malas mengisi EN, cukup tulis string biasa: "Teks Indonesia"
  *    atau kosongkan `en: ""` — web otomatis memakai teks Indonesia.
  * 2. Auto-hide: Nilai kosong ("") otomatis tidak ditampilkan (tidak ada tombol mati).
+ *    Tab yang daftarnya kosong (mis. `certifications: []`) otomatis disembunyikan dari sidebar.
  * 3. Draft vs Tayang: Ubah `visible: false` untuk menyembunyikan item sementara.
- * 4. Beranda: Ubah `pinned: true` pada 2-3 Proyek/Riwayat unggulan agar tampil di Beranda.
+ * 4. Beranda: Ubah `pinned: true` pada Proyek/Riwayat unggulan agar tampil di Beranda.
  * ============================================================================
  */
 window.PORTFOLIO_DATA = {
@@ -38,8 +39,8 @@ window.PORTFOLIO_DATA = {
     // Ganti ke "./assets/profile.jpg" setelah Anda menaruh foto asli di folder assets/
     avatarUrl: "./assets/profile.jpg",
     bio: {
-      id: "Mahasiswa IT yang berfokus pada pengembangan perangkat lunak, AI & Data Science, arsitektur web ringan, serta pengembangan indie game. Terbiasa membangun aplikasi dari perancangan hingga deployment menggunakan HTML5, JavaScript, Node.js, dan alur kerja berbasis data. Saat ini terbuka untuk peluang proyek freelance, program pelatihan (training), maupun posisi kerja full-time.",
-      en: "IT undergraduate focused on software engineering, AI & data science, lightweight web architecture, and indie game development. Experienced in building applications from design to deployment using HTML5, JavaScript, Node.js, and data-driven workflows. Currently open to freelance projects, training programs, and full-time roles."
+      id: "Mahasiswa tingkat akhir Teknik Informatika yang berfokus pada pengembangan perangkat lunak (web, aplikasi lintas-platform, dan indie game) serta penerapan AI dan Data Science. Terbiasa membangun proyek dari awal hingga deployment menggunakan JavaScript/TypeScript, React, Node.js, dan C#/.NET. Terbuka untuk peluang proyek freelance, program pelatihan (training), maupun posisi kerja full-time.",
+      en: "Final-year Informatics Engineering student focused on software development (web, cross-platform apps, and indie games) alongside applied AI and Data Science. Experienced in building projects from scratch to deployment using JavaScript/TypeScript, React, Node.js, and C#/.NET. Open to freelance projects, training programs, and full-time roles."
     },
     availability: {
       show: true, // Ubah ke false jika ingin menyembunyikan status ini
@@ -49,7 +50,7 @@ window.PORTFOLIO_DATA = {
       }
     },
     cv: {
-      // Bisa file lokal "./assets/cv.pdf" atau URL eksternal (mis. Google Drive)
+      // Isi "./assets/cv.pdf" atau URL eksternal (mis. Google Drive) jika file CV sudah siap
       url: "",
       filename: "CV-Ilham-Maulana-Cakra-Dwi-Noto.pdf",
       updatedLabel: {
@@ -63,7 +64,7 @@ window.PORTFOLIO_DATA = {
   // Kosongkan ("") field mana pun untuk menyembunyikannya otomatis
   contacts: {
     email: "ilhammaulana9000@gmail.com",
-    // Gunakan format internasional angka saja tanpa '+' atau '0' di depan (contoh: 6281234567890)
+    // Format internasional angka saja tanpa '+' atau '0' di depan
     whatsapp: "62895384221686",
     whatsappMessage: {
       id: "Halo Ilham, saya melihat portofolio Anda dan ingin berdiskusi lebih lanjut.",
@@ -74,337 +75,334 @@ window.PORTFOLIO_DATA = {
   },
 
   // Daftar Proyek, Thesis, dan Karya (urut tampil sesuai urutan di array ini)
-  // Status yang didukung: "Thesis" | "On Progress" | "Prototype" | "Internal" | "Completed"
-  // Tipe yang didukung: "software" | "ai-data" | "research"
+  // group: "academic" (Proyek Akademik / Kuliah) | "independent" (Proyek Independen / Side Projects)
+  // status: "Thesis" | "On Progress" | "Prototype" | "Beta" | "Internal" | "Completed"
+  // type: "software" | "ai-data" | "research"
   projects: [
     {
-      id: "thesis-predictive-analytics",
+      id: "halozy-thesis",
+      group: "academic",
       visible: true,
-      pinned: true, // Tampil di ringkasan Beranda
+      pinned: true,
       year: "2026",
       type: "research",
       status: "Thesis",
       title: {
-        id: "Model Prediktif Berbasis Machine Learning untuk Deteksi Anomali Data Operasional",
-        en: "Machine Learning Predictive Model for Operational Data Anomaly Detection"
+        id: "Halozy — Platform Teman Curhat Berbasis Web dengan Chatbot Cerdas (LLM & SVM)",
+        en: "Halozy — Web-Based Listening Companion Platform with Intelligent Chatbot (LLM & SVM)"
       },
       summary: {
-        id: "Penelitian skripsi/thesis yang membandingkan arsitektur ensemble dan gradient boosting pada data deret waktu berdimensi tinggi.",
-        en: "Thesis research comparing ensemble and gradient boosting architectures on high-dimensional time-series data."
+        id: "Aplikasi web teman curhat berbasis AI (persona Ozy) dengan pendekatan privasi local-first (zero-retention tanpa login) dan deteksi dini krisis emosional yang otomatis menampilkan direktori layanan bantuan profesional.",
+        en: "AI listening companion web app (Ozy persona) built with a local-first zero-retention privacy approach (no login required) and early emotional crisis detection that automatically surfaces professional helpline directories."
       },
-      stack: ["Python", "Scikit-Learn", "PyTorch", "Pandas", "LaTeX"],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "Vercel Serverless",
+        "Google Gemini API",
+        "Linear SVM & TF-IDF",
+        "LocalStorage (JSON)"
+      ],
       details: {
-        id: "Berfokus pada penanganan ketidakseimbangan kelas dan pengurangan false-positive agar model layak dipakai sebagai sistem peringatan dini.",
-        en: "Focused on handling class imbalance and reducing false positives so the model is practical as an early-warning pipeline."
+        id: "Seluruh riwayat percakapan disimpan lokal di perangkat pengguna dengan opsi ekspor/impor JSON serta enkripsi sisi klien, dilengkapi filter kata kasar dan sanitasi input.",
+        en: "All conversation history stays local on the user's device with JSON export/import and client-side encryption, backed by profanity filtering and input sanitization."
       },
       methodology: {
-        id: "Pra-pemrosesan sliding window, seleksi fitur berbasis SHAP, validasi silang temporal (TimeSeriesSplit), dan uji signifikansi statistik.",
-        en: "Sliding-window preprocessing, SHAP-based feature selection, temporal cross-validation (TimeSeriesSplit), and statistical significance testing."
+        id: "Klasifikasi teks lokal berbasis Linear SVM + TF-IDF Word Vectorizer murni di TypeScript (16 kategori emosi, stopword & bigram Bahasa Indonesia) dan hard crisis gate zero-latency sebelum meneruskan percakapan ke Google Gemini API (AI Studio) dengan fallback offline empatik.",
+        en: "Client-side Linear SVM + TF-IDF text classification implemented in pure TypeScript (16 emotional categories, Indonesian stopword & bigram processing) paired with a zero-latency hard crisis gate before routing conversations to Google Gemini API (AI Studio) with empathetic offline fallback."
       },
       metrics: {
-        id: "F1-Score 0.91 pada data uji internal (masih dalam tahap penyempurnaan naskah & replikasi skenario).",
-        en: "0.91 F1-Score on internal test split (manuscript refinement and scenario replication in progress)."
-      },
-      imageUrl: "", // Opsional: mis. "./assets/project-thesis.png"
-      links: {
-        repo: "", // Kosongkan jika masih privat/belum dirilis
-        demo: "",
-        paper: "",
-        docs: ""
-      }
-    },
-    {
-      id: "desktop-workflow-utility",
-      visible: true,
-      pinned: true,
-      year: "2026",
-      type: "software",
-      status: "Prototype",
-      title: {
-        id: "Aplikasi Utilitas Desktop Lintas-Proses & Sinkronisasi Perangkat",
-        en: "Cross-Process Desktop Utility & Device Synchronization App"
-      },
-      summary: {
-        id: "Perangkat lunak desktop ringan untuk mengotomatisasi pemrosesan berkas lokal dan jembatan komunikasi antar-perangkat.",
-        en: "Lightweight desktop software automating local file pipelines and low-latency cross-device communication bridges."
-      },
-      stack: ["C# / .NET", "TypeScript", "SQLite", "WebSockets"],
-      details: {
-        id: "Dirancang tanpa ketergantungan cloud agar tetap responsif saat berjalan offline di lingkungan kerja lokal.",
-        en: "Designed without cloud dependencies to remain responsive offline in local workstation environments."
-      },
-      methodology: {
-        id: "Arsitektur event-driven modular dengan antrean tugas lokal dan mekanisme retry otomatis saat koneksi terputus.",
-        en: "Modular event-driven architecture with local task queuing and automatic retry on transient disconnects."
-      },
-      metrics: {
-        id: "Latensi sinkronisasi lokal < 25 ms dalam pengujian internal multi-sesi.",
-        en: "Local sync latency under 25 ms during internal multi-session testing."
+        id: "Skripsi / Tugas Akhir — tahap menunggu persidangan. Terdeploy penuh dengan rujukan layanan krisis Indonesia (SEJIWA 119 Ext 8, Yayasan Pulih, Into The Light Indonesia).",
+        en: "Undergraduate thesis — awaiting thesis defense. Fully deployed with Indonesian crisis helpline routing (SEJIWA 119 Ext 8, Yayasan Pulih, Into The Light Indonesia)."
       },
       imageUrl: "",
       links: {
-        repo: "https://github.com/username/desktop-utility-sample",
-        demo: "",
+        repo: "https://github.com/IlhamMaulanaCakra/Halozy-Chatbot",
+        demo: "https://halozy-chatbot.vercel.app",
         paper: "",
         docs: ""
       }
     },
     {
-      id: "ai-document-assistant",
+      id: "kkp-kalkulator-nilai-mts",
+      group: "academic",
       visible: true,
-      pinned: true,
-      year: "2025",
-      type: "ai-data",
-      status: "On Progress",
-      title: {
-        id: "Pipeline Ekstraksi & Ringkasan Dokumen Teknis Berbasis NLP",
-        en: "NLP-Based Technical Document Extraction & Summarization Pipeline"
-      },
-      summary: {
-        id: "Eksperimen sistem pencarian semantik dan ekstraksi poin kunci dari dokumen PDF akademik maupun laporan teknis.",
-        en: "Experimental semantic retrieval and key-point extraction pipeline for academic PDFs and technical reports."
-      },
-      stack: ["Python", "FastAPI", "Embeddings", "Vector Search"],
-      details: {
-        id: "Mempermudah penelusuran referensi lintas dokumen dengan sitasi halaman otomatis untuk mengurangi halusinasi ringkasan.",
-        en: "Streamlines cross-document reference lookup with automatic page citations to reduce summary hallucination."
-      },
-      methodology: {
-        id: "Chunking adaptif per sub-bab, hybrid retrieval (BM25 + dense vector), dan evaluasi relevansi Top-K.",
-        en: "Section-aware adaptive chunking, hybrid retrieval (BM25 + dense vector), and Top-K relevance evaluation."
-      },
-      metrics: {
-        id: "Masih dalam tahap pengujian akurasi sitasi pada korpus 120 dokumen teknis.",
-        en: "Currently benchmarking citation accuracy across a 120-document technical corpus."
-      },
-      imageUrl: "",
-      links: {
-        repo: "",
-        demo: "",
-        paper: "",
-        docs: ""
-      }
-    },
-    {
-      id: "mobile-field-tracker",
-      visible: true,
-      pinned: false, // Hanya tampil di halaman Proyek & Karya
-      year: "2025",
+      pinned: false,
+      year: "2024",
       type: "software",
       status: "Internal",
       title: {
-        id: "Aplikasi Mobile Pencatatan Data Lapangan Offline-First",
-        en: "Offline-First Mobile Field Data Logger"
+        id: "Sistem Kalkulator Nilai Semester MTs Miftahul Huda Berbasis Java NetBeans",
+        en: "MTs Miftahul Huda Semester Grade Calculator System (Java NetBeans)"
       },
       summary: {
-        id: "Aplikasi mobile untuk pencatatan observasi lapangan dengan penyimpanan lokal terenkripsi dan ekspor CSV/JSON.",
-        en: "Mobile application for field observation logging with encrypted local storage and CSV/JSON export."
+        id: "Proyek Kuliah Kerja Praktik (KKP) — aplikasi desktop pengolahan nilai semester untuk keperluan internal sekolah. Kepemilikan dan kode sumber berada pada pihak yayasan/sekolah.",
+        en: "Practical Work (KKP) project — desktop semester grade processing app for internal school use. Ownership and source code belong to the institution."
       },
-      stack: ["Flutter / Dart", "SQLite", "REST API"],
-      details: {
-        id: "Dibuat untuk kebutuhan pengumpulan data di area minim sinyal sebelum disinkronkan ke server pusat.",
-        en: "Built for data collection in low-connectivity areas prior to batch synchronization."
-      },
-      methodology: {
-        id: "Pola repository lokal-utama dengan deteksi konflik berbasis timestamp saat sinkronisasi.",
-        en: "Local-first repository pattern with timestamp-based conflict resolution during sync."
-      },
-      metrics: {
-        id: "Digunakan untuk uji coba internal tim pengumpul data (belum dirilis publik).",
-        en: "Used for internal data-collection team trials (not publicly released)."
-      },
-      imageUrl: "",
-      links: {
-        repo: "",
-        demo: "",
-        paper: "",
-        docs: ""
-      }
-    },
-    {
-      // CONTOH DRAFT: visible = false, jadi tidak akan tampil di web sampai Anda ubah ke true
-      id: "draft-riset-baru",
-      visible: false,
-      pinned: false,
-      year: "2026",
-      type: "research",
-      status: "On Progress",
-      title: {
-        id: "Draft Naskah Riset Baru (Tersembunyi)",
-        en: "New Research Draft (Hidden)"
-      },
-      summary: {
-        id: "Item dengan visible: false otomatis disembunyikan dari pengunjung.",
-        en: "Items with visible: false are automatically hidden from visitors."
-      },
-      stack: ["Python"],
+      stack: ["Java Swing", "Apache NetBeans"],
       details: { id: "", en: "" },
       methodology: { id: "", en: "" },
       metrics: { id: "", en: "" },
       imageUrl: "",
       links: { repo: "", demo: "", paper: "", docs: "" }
+    },
+    {
+      id: "rhythm-danmaku",
+      group: "independent",
+      visible: true,
+      pinned: true,
+      year: "2026",
+      type: "software",
+      status: "On Progress",
+      title: {
+        id: "Rhythm Danmaku",
+        en: "Rhythm Danmaku"
+      },
+      summary: {
+        id: "Game indie rhythm bullet-hell lintas-platform (Windows & Android) dengan arsitektur shared Core dan backend cloud untuk leaderboard serta sinkronisasi profil pemain.",
+        en: "Cross-platform indie rhythm bullet-hell game (Windows & Android) featuring a shared Core architecture and cloud backend for leaderboards and profile sync."
+      },
+      stack: [
+        "C#",
+        ".NET 9",
+        "Raylib-cs",
+        "SkiaSharp (Android)",
+        "Cloudflare Workers",
+        "TypeScript"
+      ],
+      details: {
+        id: "Berbagi satu pustaka inti gameplay dan aset antara build desktop Windows (WinExe) dan Android (APK/AAB) untuk menjaga konsistensi mekanik.",
+        en: "Shares a single core gameplay library and asset pipeline across Windows desktop (WinExe) and Android (APK/AAB) builds for consistent mechanics."
+      },
+      methodology: {
+        id: "Modular C# Core + renderer spesifik platform (Raylib-cs & SkiaSharp) serta API Cloudflare Workers dengan sync code profil dan run token anti-cheat.",
+        en: "Modular C# Core with platform-specific renderers (Raylib-cs & SkiaSharp) plus a Cloudflare Workers API providing profile sync codes and anti-cheat run tokens."
+      },
+      metrics: {
+        id: "Build publik tersedia untuk dimainkan/diuji melalui halaman itch.io (pengembangan berlanjut).",
+        en: "Playable build available on itch.io (ongoing development)."
+      },
+      imageUrl: "",
+      links: {
+        repo: "",
+        demo: "https://ilhamskuy.itch.io/rhythm-danmaku",
+        paper: "",
+        docs: ""
+      }
+    },
+    {
+      id: "audio-visualizer",
+      group: "independent",
+      visible: true,
+      pinned: true,
+      year: "2026",
+      type: "software",
+      status: "Beta",
+      title: {
+        id: "Audio Visualizer",
+        en: "Audio Visualizer"
+      },
+      summary: {
+        id: "Pemutar audio lokal-utama (IndexedDB) dengan playlist, visualizer spektrum bergaya NCS, sinkronisasi lirik & warna, serta fitur ekspor video MP4.",
+        en: "Local-first audio player (IndexedDB) featuring playlists, NCS-style spectrum visualizer, lyrics & color synchronization, and MP4 video export."
+      },
+      stack: [
+        "HTML5",
+        "CSS",
+        "JavaScript",
+        "Web Audio API",
+        "IndexedDB",
+        "Node.js",
+        "FFmpeg (Opsional)"
+      ],
+      details: {
+        id: "Dibangun tanpa dependensi npm eksternal; lagu, sampul album, dan playlist tersimpan lokal di browser dengan helper pencarian metadata ringan di server.",
+        en: "Built with zero external npm dependencies; tracks, covers, and playlists persist locally in the browser with lightweight server-side metadata helpers."
+      },
+      methodology: {
+        id: "Analisis frekuensi real-time lewat Web Audio API + Canvas, sinkronisasi lirik/romaji di Web Worker, dan ekspor MP4 bawaan browser (opsional re-encode H.264/AAC via FFmpeg lokal).",
+        en: "Real-time frequency analysis via Web Audio API + Canvas, lyrics/romaji sync via Web Worker, and browser-native MP4 export (optional local FFmpeg H.264/AAC re-encoding)."
+      },
+      metrics: {
+        id: "Versi Beta aktif digunakan sebagai personal tools di web maupun lokal.",
+        en: "Beta build actively used as a personal web and local tool."
+      },
+      imageUrl: "",
+      links: {
+        repo: "",
+        demo: "https://audio-visualizer-lime.vercel.app",
+        paper: "",
+        docs: ""
+      }
+    },
+    {
+      id: "kaela-forge-rhythm",
+      group: "independent",
+      visible: true,
+      pinned: true,
+      year: "2026",
+      type: "software",
+      status: "On Progress",
+      title: {
+        id: "Kaela's Forge — Rhythm Fan Game",
+        en: "Kaela's Forge — Pixel Rhythm Fan Game"
+      },
+      summary: {
+        id: "Fan game ritme pixel-art 16-bit (1-button) dengan siklus siang-malam (2D Cave Mining 126 BPM & Nighttime Forging 80 BPM) dan dukungan kontrol sentuh mobile.",
+        en: "16-bit 1-button pixel rhythm fan game featuring a day-night loop (126 BPM 2D Cave Mining & 80 BPM Nighttime Forging) with portrait mobile touch controls."
+      },
+      stack: [
+        "HTML5 Canvas",
+        "JavaScript (ES Modules)",
+        "Web Audio API",
+        "Python (Pillow)"
+      ],
+      details: {
+        id: "Dibangun zero-dependency memakai kanvas pixel 320×180 (skala presisi 4×) + overlay UI HD 1280×720, serta studio peninjau 307 frame sprite pixel.",
+        en: "Zero-dependency engine using a native 320×180 pixel canvas (exact 4× scaling) with a 1280×720 HD UI overlay and a built-in 307-frame pixel sprite viewer."
+      },
+      methodology: {
+        id: "Sinkronisasi beat presisi berbasis Web Audio API + kalibrasi offset audio, dan generasi aset sprite pixel terotomatisasi lewat skrip Python/Pillow.",
+        en: "Sample-accurate Web Audio API beat scheduling with audio calibration offset, paired with automated pixel sprite generation via Python/Pillow scripts."
+      },
+      metrics: {
+        id: "Prototipe dapat dimainkan langsung di desktop maupun browser mobile.",
+        en: "Playable directly in desktop and mobile browsers."
+      },
+      imageUrl: "",
+      links: {
+        repo: "https://github.com/IlhamMaulanaCakra/kaela-forge-rhythm",
+        demo: "https://kaela-forge-rhythm.vercel.app",
+        paper: "",
+        docs: ""
+      }
     }
   ],
 
-  // Riwayat Pendidikan, Pengalaman Kerja, & Organisasi
-  // category: "education" | "work" | "organization"
+  // Riwayat Pendidikan & Kuliah Kerja Praktik
+  // category: "education" | "kkp" | "work" | "organization"
   history: [
     {
       visible: true,
       pinned: true,
       category: "education",
-      period: { id: "2022 — Sekarang", en: "2022 — Present" },
+      period: { id: "2021 — Sekarang", en: "2021 — Present" },
       title: {
-        id: "S1 Ilmu Komputer / Teknik Informatika (Contoh)",
-        en: "B.Sc. in Computer Science / Informatics (Sample)"
+        id: "S1 Teknik Informatika",
+        en: "B.Sc. in Informatics Engineering"
       },
-      organization: { id: "Nama Universitas Anda", en: "Your University Name" },
-      location: { id: "Indonesia", en: "Indonesia" },
+      organization: {
+        id: "Universitas Pelita Bangsa",
+        en: "Pelita Bangsa University"
+      },
+      location: {
+        id: "Kab. Bekasi, Indonesia",
+        en: "Bekasi Regency, Indonesia"
+      },
       summary: {
-        id: "Fokus studi pada Rekayasa Perangkat Lunak, Kecerdasan Buatan, dan Metodologi Riset Komputasi.",
-        en: "Academic focus on Software Engineering, Artificial Intelligence, and Computational Research Methodology."
+        id: "Mahasiswa tingkat akhir (tahap menunggu persidangan skripsi) dengan fokus pada rekayasa perangkat lunak, AI, Big Data, dan Data Science.",
+        en: "Final-year undergraduate (awaiting thesis defense) focusing on software engineering, AI, Big Data, and Data Science."
       },
       details: {
         id: [
-          "Menyusun tugas akhir/thesis mengenai pemodelan prediktif berbasis machine learning.",
-          "Aktif mengembangkan perangkat lunak prototipe untuk studi kasus analitik data.",
-          "Menulis dokumentasi teknis serta laporan eksperimen terstruktur."
+          "Menyusun skripsi Halozy mengenai chatbot teman curhat berbasis Large Language Model (Google Gemini API) dan klasifikasi risiko emosional lokal berbasis Linear SVM + TF-IDF.",
+          "Mempelajari mata kuliah inti Rekayasa Perangkat Lunak, Kecerdasan Buatan, Big Data, dan Data Science.",
+          "Menyelesaikan Kuliah Kerja Praktik (KKP) pada tahun 2024 di MTs Miftahul Huda."
         ],
         en: [
-          "Conducting undergraduate thesis research on machine learning predictive modeling.",
-          "Building prototype software for data analytics case studies.",
-          "Authoring structured technical documentation and experiment reports."
+          "Authored undergraduate thesis Halozy combining Large Language Models (Google Gemini API) and local Linear SVM + TF-IDF emotional risk classification.",
+          "Completed core coursework in Software Engineering, Artificial Intelligence, Big Data, and Data Science.",
+          "Completed Practical Work (KKP) in 2024 at MTs Miftahul Huda."
         ]
       }
     },
     {
       visible: true,
       pinned: true,
-      category: "work",
-      period: { id: "2025 — 2026", en: "2025 — 2026" },
+      category: "kkp",
+      period: { id: "Maret — Juni 2024", en: "March — June 2024" },
       title: {
-        id: "Software & Data Engineering Intern / Freelance (Contoh)",
-        en: "Software & Data Engineering Intern / Freelance (Sample)"
+        id: "Mahasiswa Kuliah Kerja Praktik (KKP)",
+        en: "Practical Work Student (KKP)"
       },
-      organization: { id: "Nama Instansi / Proyek", en: "Organization / Project Name" },
-      location: { id: "Remote / Jakarta", en: "Remote / Jakarta" },
+      organization: {
+        id: "MTs Miftahul Huda",
+        en: "MTs Miftahul Huda"
+      },
+      location: {
+        id: "Sukawangi, Kab. Bekasi",
+        en: "Sukawangi, Bekasi Regency"
+      },
       summary: {
-        id: "Mengembangkan skrip otomasi pembersihan data dan antarmuka aplikasi internal.",
-        en: "Developed data-cleaning automation scripts and internal application interfaces."
+        id: "Merancang dan membangun aplikasi desktop Sistem Kalkulator Nilai Semester MTs Miftahul Huda Berbasis Java NetBeans.",
+        en: "Designed and built the Java NetBeans Semester Grade Calculator desktop application for MTs Miftahul Huda."
       },
       details: {
         id: [
-          "Merancang pipeline pra-pemrosesan dataset mentah menjadi format siap analisis.",
-          "Membangun modul aplikasi desktop/web untuk memantau metrik operasional harian."
+          "Mengotomatiskan perhitungan nilai akhir berbobot (40% nilai harian, 30% PTS, 30% PAS) beserta validasi kelulusan KKM (≥ 75).",
+          "Mengimplementasikan antarmuka desktop Java Swing (JFrame & JTable) dan fitur cetak laporan nilai PDF melalui dialog cetak sistem.",
+          "Diserahkan untuk kebutuhan operasional sekolah (kepemilikan kode sumber berada pada pihak yayasan/sekolah)."
         ],
         en: [
-          "Designed preprocessing pipelines transforming raw datasets into analysis-ready formats.",
-          "Built desktop/web application modules for monitoring daily operational metrics."
-        ]
-      }
-    },
-    {
-      visible: true,
-      pinned: false,
-      category: "organization",
-      period: { id: "2023 — 2025", en: "2023 — 2025" },
-      title: {
-        id: "Asisten Laboratorium / Anggota Kelompok Riset (Contoh)",
-        en: "Lab Assistant / Research Group Member (Sample)"
-      },
-      organization: { id: "Laboratorium Komputasi & AI", en: "Computing & AI Laboratory" },
-      location: { id: "Kampus", en: "Campus" },
-      summary: {
-        id: "Mendampingi praktikum pemrograman, struktur data, dan eksperimen machine learning.",
-        en: "Assisted programming, data structures, and machine learning lab sessions."
-      },
-      details: {
-        id: [
-          "Menyusun modul latihan praktis Python dan dasar pengolahan data.",
-          "Membantu peninjauan kode proyek mahasiswa dan debugging teknis."
-        ],
-        en: [
-          "Prepared practical Python and data processing lab exercises.",
-          "Reviewed student project codebases and assisted with technical debugging."
+          "Automated weighted final grade calculations (40% daily scores, 30% midterm, 30% final exam) with KKM pass validation (≥ 75).",
+          "Built the desktop interface using Java Swing (JFrame & JTable) with PDF grade report printing via system print dialog.",
+          "Delivered for internal school operations (source code ownership remains with the institution)."
         ]
       }
     }
   ],
 
-  // Sertifikasi, Penghargaan & Pelatihan
-  certifications: [
-    {
-      visible: true,
-      title: {
-        id: "Machine Learning & Data Science Specialization (Contoh)",
-        en: "Machine Learning & Data Science Specialization (Sample)"
-      },
-      issuer: "Nama Penyelenggara / Platform",
-      year: "2025",
-      details: {
-        id: "Mencakup supervised/unsupervised learning, evaluasi model, feature engineering, dan implementasi dengan Python.",
-        en: "Covered supervised/unsupervised learning, model evaluation, feature engineering, and Python implementation."
-      },
-      credentialUrl: "" // Kosongkan jika tidak ada link verifikasi
-    },
-    {
-      visible: true,
-      title: {
-        id: "Software Engineering & Clean Architecture Workshop (Contoh)",
-        en: "Software Engineering & Clean Architecture Workshop (Sample)"
-      },
-      issuer: "Nama Lembaga Pelatihan",
-      year: "2024",
-      details: {
-        id: "Praktik pengujian otomatis, kontrol versi Git, perancangan API, dan struktur kode modular.",
-        en: "Automated testing practices, Git version control, API design, and modular codebase structure."
-      },
-      credentialUrl: ""
-    },
-    {
-      visible: true,
-      title: {
-        id: "Pelatihan Penulisan Ilmiah & Publikasi Akademik (Contoh)",
-        en: "Academic Writing & Technical Publication Training (Sample)"
-      },
-      issuer: "Unit Riset Kampus",
-      year: "2024",
-      details: {
-        id: "Penyusunan tinjauan pustaka sistematis, manajemen sitasi, dan penulisan naskah ilmiah dengan LaTeX.",
-        en: "Systematic literature review, citation management, and scientific typesetting with LaTeX."
-      },
-      credentialUrl: ""
-    }
-  ],
+  // Sertifikasi & Pelatihan — kosong untuk sementara (tab otomatis disembunyikan dari sidebar)
+  // Contoh penambahan nanti (TOEFL / JLPT):
+  // {
+  //   visible: true,
+  //   title: { id: "JLPT N4 / TOEFL ITP", en: "JLPT N4 / TOEFL ITP" },
+  //   issuer: "Nama Lembaga Penyelenggara",
+  //   year: "2027",
+  //   details: { id: "Skor atau catatan singkat.", en: "Score or brief note." },
+  //   credentialUrl: ""
+  // }
+  certifications: [],
 
   // Keahlian & Tools (tanpa progress bar — dikelompokkan berdasarkan bukti pemakaian)
   skillGroups: [
     {
       visible: true,
       name: {
-        id: "Rekayasa Perangkat Lunak (Mobile, Desktop & Web)",
-        en: "Software Engineering (Mobile, Desktop & Web)"
+        id: "Pengembangan Web & Perangkat Lunak",
+        en: "Web & Software Engineering"
       },
       items: [
         {
-          name: "Python / TypeScript / JavaScript",
+          name: "HTML5, CSS & Tailwind CSS",
           context: {
-            id: "Pengembangan aplikasi backend, skrip otomasi, dan utilitas antarmuka",
-            en: "Backend services, automation scripts, and interface utilities"
+            id: "Pembangunan antarmuka web responsif dan arsitektur web ringan",
+            en: "Responsive web interfaces and lightweight web architecture"
           }
         },
         {
-          name: "Aplikasi Desktop & Mobile",
+          name: "JavaScript, TypeScript & React",
           context: {
-            id: "Pembuatan prototipe aplikasi lokal-utama (offline-first) dan sinkronisasi data",
-            en: "Offline-first application prototypes and local data synchronization"
+            id: "Pengembangan aplikasi web interaktif (termasuk frontend Halozy dan tools web)",
+            en: "Interactive web application development (including Halozy frontend and web utilities)"
           }
         },
         {
-          name: "SQL & Basis Data Relasional",
+          name: "C# & .NET 9 (Raylib-cs & SkiaSharp)",
           context: {
-            id: "Perancangan skema SQLite/PostgreSQL untuk penyimpanan data terstruktur",
-            en: "SQLite/PostgreSQL schema design for structured data persistence"
+            id: "Pengembangan aplikasi dan game lintas-platform Windows & Android dengan shared Core",
+            en: "Cross-platform Windows & Android app and game development with a shared Core"
+          }
+        },
+        {
+          name: "Java (Swing / Apache NetBeans)",
+          context: {
+            id: "Pembuatan aplikasi desktop Sistem Kalkulator Nilai Semester pada KKP",
+            en: "Desktop Semester Grade Calculator application built during Practical Work (KKP)"
           }
         }
       ]
@@ -412,29 +410,29 @@ window.PORTFOLIO_DATA = {
     {
       visible: true,
       name: {
-        id: "Data Science, AI & Machine Learning",
-        en: "Data Science, AI & Machine Learning"
+        id: "AI, Data Science & Big Data",
+        en: "AI, Data Science & Big Data"
       },
       items: [
         {
-          name: "Pandas, NumPy & Scikit-Learn",
+          name: "Google Gemini API (LLM)",
           context: {
-            id: "Pembersihan data, rekayasa fitur, serta pemodelan klasifikasi dan regresi",
-            en: "Data cleaning, feature engineering, classification and regression modeling"
+            id: "Integrasi chatbot empatik (persona Ozy), prompt engineering, dan analisis sentimen JSON",
+            en: "Empathetic chatbot integration (Ozy persona), prompt engineering, and JSON sentiment parsing"
           }
         },
         {
-          name: "Deep Learning & NLP",
+          name: "NLP & Linear SVM / TF-IDF",
           context: {
-            id: "Eksperimen PyTorch, embedding semantik, dan ringkasan dokumen teknis",
-            en: "PyTorch experiments, semantic embeddings, and technical document summarization"
+            id: "Klasifikasi 16 kategori emosi secara lokal di sisi klien dan hard crisis gate (Halozy)",
+            en: "Client-side 16-emotion text classification and hard crisis gate safety layer (Halozy)"
           }
         },
         {
-          name: "Evaluasi & Visualisasi Data",
+          name: "Big Data & Data Science",
           context: {
-            id: "Validasi metrik F1/ROC-AUC, analisis error, dan interpretabilitas SHAP",
-            en: "F1/ROC-AUC validation, error analysis, and SHAP interpretability"
+            id: "Fondasi perkuliahan Teknik Informatika serta pra-pemrosesan teks Bahasa Indonesia",
+            en: "Informatics coursework foundation and Indonesian text preprocessing pipelines"
           }
         }
       ]
@@ -442,22 +440,22 @@ window.PORTFOLIO_DATA = {
     {
       visible: true,
       name: {
-        id: "Riset Akademik & Penulisan Teknis",
-        en: "Academic Research & Technical Writing"
+        id: "Indie Game & Audio/Visual Interaktif",
+        en: "Indie Game & Interactive Audio/Visual"
       },
       items: [
         {
-          name: "Perancangan Eksperimen & Thesis",
+          name: "HTML5 Canvas & Web Audio API",
           context: {
-            id: "Perumusan hipotesis, protokol baseline, dan uji signifikansi kuantitatif",
-            en: "Hypothesis framing, baseline protocols, and quantitative significance testing"
+            id: "Game ritme pixel-art (Kaela's Forge) dan visualizer spektrum audio dengan ekspor MP4",
+            en: "Pixel-art rhythm game (Kaela's Forge) and spectrum audio visualizer with MP4 export"
           }
         },
         {
-          name: "LaTeX, Markdown & Manajemen Referensi",
+          name: "Arsitektur Game Lintas-Platform",
           context: {
-            id: "Penulisan naskah ilmiah, dokumentasi arsitektur, dan laporan teknis rapi",
-            en: "Scientific manuscript typesetting, architecture docs, and structured reports"
+            id: "Berbagi logika inti C# antara desktop dan Android serta otomasi sprite pixel (Python/Pillow)",
+            en: "Sharing C# core logic between desktop and Android plus Python/Pillow sprite pipelines"
           }
         }
       ]
@@ -465,22 +463,29 @@ window.PORTFOLIO_DATA = {
     {
       visible: true,
       name: {
-        id: "Tools & Alur Kerja",
-        en: "Tools & Workflow"
+        id: "Backend, Privasi & Tools",
+        en: "Backend, Privacy & Tools"
       },
       items: [
         {
-          name: "Git, GitHub & Vercel",
+          name: "Node.js, Express, Vercel Serverless & Cloudflare Workers",
           context: {
-            id: "Kontrol versi kolaboratif dan deployment statis maupun full-stack",
-            en: "Collaborative version control and static/full-stack deployments"
+            id: "Pembangunan REST API, rate limiting, leaderboard game, dan sinkronisasi cloud",
+            en: "REST APIs, rate limiting, game leaderboards, and cloud synchronization services"
           }
         },
         {
-          name: "Jupyter, VS Code & Linux/CLI",
+          name: "Local-First Storage (LocalStorage, IndexedDB & JSON)",
           context: {
-            id: "Lingkungan eksperimen reproduksibel dan otomasi alur kerja harian",
-            en: "Reproducible experiment environments and daily CLI workflow automation"
+            id: "Penyimpanan lokal berorientasi privasi tanpa basis data wajib dan enkripsi sisi klien",
+            en: "Privacy-oriented local persistence without mandatory login and client-side encryption"
+          }
+        },
+        {
+          name: "Git, GitHub, Vercel & VS Code",
+          context: {
+            id: "Kontrol versi, deployment otomatis ke Vercel, dan manajemen environment variables",
+            en: "Version control, automated Vercel deployments, and environment variable management"
           }
         }
       ]

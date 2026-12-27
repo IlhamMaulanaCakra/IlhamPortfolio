@@ -35,11 +35,17 @@
         kontakSub: "Saluran komunikasi resmi untuk keperluan rekrutmen, proyek, atau kolaborasi riset."
       },
       home: {
+        thesisSection: "Tugas Akhir / Thesis",
+        independentProjects: "Proyek Independen Pilihan",
         pinnedProjects: "Proyek & Riset Pilihan",
         pinnedHistory: "Ringkasan Riwayat",
         coreSkills: "Ringkasan Keahlian",
         seeAll: "Lihat semua",
         seeDetail: "Lihat selengkapnya"
+      },
+      projects: {
+        academicHeading: "Proyek Akademik / Kuliah",
+        independentHeading: "Proyek Independen / Side Projects"
       },
       actions: {
         downloadCv: "Unduh CV (PDF)",
@@ -72,6 +78,7 @@
         emptyList: "Belum ada item yang ditampilkan.",
         categories: {
           education: "Pendidikan",
+          kkp: "Kuliah Kerja Praktik",
           work: "Pengalaman Kerja",
           organization: "Organisasi"
         },
@@ -104,11 +111,17 @@
         kontakSub: "Direct professional channels for recruitment, projects, or research collaboration."
       },
       home: {
+        thesisSection: "Undergraduate Thesis",
+        independentProjects: "Selected Independent Projects",
         pinnedProjects: "Selected Projects & Research",
         pinnedHistory: "History Overview",
         coreSkills: "Core Capabilities",
         seeAll: "View all",
         seeDetail: "View details"
+      },
+      projects: {
+        academicHeading: "Academic & Coursework",
+        independentHeading: "Independent & Side Projects"
       },
       actions: {
         downloadCv: "Download CV (PDF)",
@@ -141,6 +154,7 @@
         emptyList: "No items published yet.",
         categories: {
           education: "Education",
+          kkp: "Practical Work (KKP)",
           work: "Work Experience",
           organization: "Organization"
         },
@@ -153,13 +167,24 @@
     }
   };
 
-  var ROUTES = ["beranda", "proyek", "riwayat", "sertifikasi", "keahlian", "kontak"];
+  var ALL_ROUTES = ["beranda", "proyek", "riwayat", "sertifikasi", "keahlian", "kontak"];
+
+  function getActiveRoutes() {
+    var routes = ["beranda"];
+    if ((DATA.projects || []).filter(isVisible).length > 0) routes.push("proyek");
+    if ((DATA.history || []).filter(isVisible).length > 0) routes.push("riwayat");
+    if ((DATA.certifications || []).filter(isVisible).length > 0) routes.push("sertifikasi");
+    if ((DATA.skillGroups || []).filter(isVisible).length > 0) routes.push("keahlian");
+    routes.push("kontak");
+    return routes;
+  }
 
   var state = {
     lang: resolveInitialLang(),
     theme: document.documentElement.getAttribute("data-theme") || "light",
-    route: resolveRouteFromHash()
+    route: "beranda"
   };
+  state.route = resolveRouteFromHash();
 
   function resolveInitialLang() {
     var def = (DATA.meta && DATA.meta.defaultLang === "en") ? "en" : "id";
@@ -171,8 +196,9 @@
   }
 
   function resolveRouteFromHash() {
+    var activeRoutes = getActiveRoutes();
     var raw = (window.location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
-    return ROUTES.indexOf(raw) !== -1 ? raw : "beranda";
+    return activeRoutes.indexOf(raw) !== -1 ? raw : "beranda";
   }
 
   // Helper terjemahan dengan fallback otomatis ke bahasa Indonesia
@@ -267,7 +293,7 @@
     var s = String(status || "").toLowerCase();
     if (s.indexOf("thesis") !== -1) return "status-thesis";
     if (s.indexOf("progress") !== -1) return "status-progress";
-    if (s.indexOf("proto") !== -1) return "status-prototype";
+    if (s.indexOf("proto") !== -1 || s.indexOf("beta") !== -1) return "status-prototype";
     if (s.indexOf("internal") !== -1) return "status-internal";
     return "status-completed";
   }
@@ -476,8 +502,11 @@
     var availShow = p.availability && p.availability.show && t(p.availability.text);
 
     var projects = (DATA.projects || []).filter(isVisible);
-    var pinnedProjects = projects.filter(function (x) { return x.pinned; });
-    if (!pinnedProjects.length) pinnedProjects = projects.slice(0, 2);
+    var pinnedAcademic = projects.filter(function (x) { return x.pinned && x.group === "academic"; });
+    var pinnedIndependent = projects.filter(function (x) { return x.pinned && x.group !== "academic"; });
+    if (!pinnedAcademic.length && !pinnedIndependent.length) {
+      pinnedIndependent = projects.slice(0, 2);
+    }
 
     var history = (DATA.history || []).filter(isVisible);
     var pinnedHistory = history.filter(function (x) { return x.pinned; });
@@ -502,15 +531,29 @@
       "</section>"
     );
 
-    if (pinnedProjects.length) {
+    if (pinnedAcademic.length) {
       html.push(
         '<section class="section">' +
           '<div class="section-header">' +
-            '<a class="section-title-link" href="#proyek">' + escapeHtml(dict.home.pinnedProjects) + "</a>" +
+            '<a class="section-title-link" href="#proyek">' + escapeHtml(dict.home.thesisSection) + "</a>" +
             '<a class="section-more" href="#proyek">' + escapeHtml(dict.home.seeAll) + " &rarr;</a>" +
           "</div>" +
           '<div class="stack-list">' +
-            pinnedProjects.map(function (item) { return renderProjectCard(item, true); }).join("") +
+            pinnedAcademic.map(function (item) { return renderProjectCard(item, true); }).join("") +
+          "</div>" +
+        "</section>"
+      );
+    }
+
+    if (pinnedIndependent.length) {
+      html.push(
+        '<section class="section">' +
+          '<div class="section-header">' +
+            '<a class="section-title-link" href="#proyek">' + escapeHtml(dict.home.independentProjects) + "</a>" +
+            '<a class="section-more" href="#proyek">' + escapeHtml(dict.home.seeAll) + " &rarr;</a>" +
+          "</div>" +
+          '<div class="stack-list">' +
+            pinnedIndependent.map(function (item) { return renderProjectCard(item, true); }).join("") +
           "</div>" +
         "</section>"
       );
@@ -558,8 +601,29 @@
   function renderProjectsPage() {
     var dict = UI[state.lang];
     var items = (DATA.projects || []).filter(isVisible);
-    var body = items.length
-      ? '<div class="stack-list">' + items.map(function (p) { return renderProjectCard(p, false); }).join("") + "</div>"
+    var academic = items.filter(function (p) { return p.group === "academic"; });
+    var independent = items.filter(function (p) { return p.group !== "academic"; });
+    var sections = [];
+
+    if (academic.length) {
+      sections.push(
+        '<section class="project-group">' +
+          '<h2 class="subsection-title">' + escapeHtml(dict.projects.academicHeading) + "</h2>" +
+          '<div class="stack-list">' + academic.map(function (p) { return renderProjectCard(p, false); }).join("") + "</div>" +
+        "</section>"
+      );
+    }
+    if (independent.length) {
+      sections.push(
+        '<section class="project-group">' +
+          '<h2 class="subsection-title">' + escapeHtml(dict.projects.independentHeading) + "</h2>" +
+          '<div class="stack-list">' + independent.map(function (p) { return renderProjectCard(p, false); }).join("") + "</div>" +
+        "</section>"
+      );
+    }
+
+    var body = sections.length
+      ? sections.join("")
       : '<div class="empty-state">' + escapeHtml(dict.labels.emptyList) + "</div>";
 
     return (
@@ -766,7 +830,8 @@
 
     var navEl = document.getElementById("sidebar-nav");
     if (navEl) {
-      navEl.innerHTML = ROUTES.map(function (route) {
+      var activeRoutes = getActiveRoutes();
+      navEl.innerHTML = activeRoutes.map(function (route) {
         var current = state.route === route ? ' aria-current="page"' : "";
         return (
           '<a class="nav-item" href="#' + route + '"' + current + ">" +

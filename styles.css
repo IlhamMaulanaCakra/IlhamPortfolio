@@ -546,6 +546,21 @@ button {
   gap: 14px;
 }
 
+.project-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subsection-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
 .two-col-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
