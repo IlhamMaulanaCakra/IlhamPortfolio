@@ -15,46 +15,46 @@ window.PORTFOLIO_DATA = {
   meta: {
     defaultLang: "id",
     siteTitle: {
-      id: "Nama Lengkap Anda — Portofolio Personal",
-      en: "Your Full Name — Personal Portfolio"
+      id: "Ilham Maulana Cakra Dwi Noto — Portofolio Personal",
+      en: "Ilham Maulana Cakra Dwi Noto — Personal Portfolio"
     },
     ogSummary: {
-      id: "Portofolio dari Nama Lengkap Anda — Software Engineering, Data Science/AI, dan Riset Akademik.",
-      en: "Portfolio of Your Full Name — Software Engineering, Data Science/AI, and Academic Research."
+      id: "Portofolio dari Ilham Maulana Cakra Dwi Noto — Software Engineer, AI & Data Science.",
+      en: "Portfolio of Ilham Maulana Cakra Dwi Noto — Software Engineer, AI & Data Science."
     }
   },
 
   profile: {
-    name: "Nama Lengkap Anda",
-    initials: "NL",
+    name: "Ilham Maulana Cakra Dwi Noto",
+    initials: "IM",
     headline: {
-      id: "Software Engineer · AI & Data Science · Peneliti Akademik",
-      en: "Software Engineer · AI & Data Science · Academic Researcher"
+      id: "Software Engineer · AI & Data Science",
+      en: "Software Engineer · AI & Data Science"
     },
     domicile: {
-      id: "Jakarta, Indonesia",
-      en: "Jakarta, Indonesia"
+      id: "Bekasi, Indonesia",
+      en: "Bekasi, Indonesia"
     },
     // Ganti ke "./assets/profile.jpg" setelah Anda menaruh foto asli di folder assets/
-    avatarUrl: "./assets/profile.svg",
+    avatarUrl: "./assets/profile.jpg",
     bio: {
-      id: "Pengembang perangkat lunak dan peneliti dengan fokus pada rekayasa aplikasi desktop/mobile, analitik data berbasis AI, serta penulisan riset teknis terstruktur. Terbiasa membangun prototipe fungsional dari tahap perumusan masalah hingga evaluasi kuantitatif.",
-      en: "Software engineer and researcher focused on desktop/mobile application engineering, AI-driven data analytics, and structured technical research. Experienced in building functional prototypes from problem formulation to quantitative evaluation."
+      id: "Mahasiswa IT yang berfokus pada pengembangan perangkat lunak, AI & Data Science, arsitektur web ringan, serta pengembangan indie game. Terbiasa membangun aplikasi dari perancangan hingga deployment menggunakan HTML5, JavaScript, Node.js, dan alur kerja berbasis data. Saat ini terbuka untuk peluang proyek freelance, program pelatihan (training), maupun posisi kerja full-time.",
+      en: "IT undergraduate focused on software engineering, AI & data science, lightweight web architecture, and indie game development. Experienced in building applications from design to deployment using HTML5, JavaScript, Node.js, and data-driven workflows. Currently open to freelance projects, training programs, and full-time roles."
     },
     availability: {
       show: true, // Ubah ke false jika ingin menyembunyikan status ini
       text: {
-        id: "Tersedia untuk peluang kerja & kolaborasi riset",
-        en: "Available for opportunities & research collaboration"
+        id: "Terbuka untuk Freelance, Training & Full-Time",
+        en: "Open to Freelance, Training & Full-Time"
       }
     },
     cv: {
       // Bisa file lokal "./assets/cv.pdf" atau URL eksternal (mis. Google Drive)
-      url: "./assets/cv.pdf",
-      filename: "CV-Portofolio.pdf",
+      url: "",
+      filename: "CV-Ilham-Maulana-Cakra-Dwi-Noto.pdf",
       updatedLabel: {
-        id: "Diperbarui Des 2026",
-        en: "Updated Dec 2026"
+        id: "",
+        en: ""
       }
     }
   },
@@ -62,15 +62,15 @@ window.PORTFOLIO_DATA = {
   // Khusus kontak bisnis & tautan profesional (sosial media kasual tidak dicantumkan)
   // Kosongkan ("") field mana pun untuk menyembunyikannya otomatis
   contacts: {
-    email: "nama.bisnis@domain.com",
+    email: "ilhammaulana9000@gmail.com",
     // Gunakan format internasional angka saja tanpa '+' atau '0' di depan (contoh: 6281234567890)
-    whatsapp: "6281234567890",
+    whatsapp: "62895384221686",
     whatsappMessage: {
-      id: "Halo, saya melihat portofolio Anda dari CV dan ingin berdiskusi lebih lanjut.",
-      en: "Hello, I viewed your portfolio from your CV and would like to discuss further."
+      id: "Halo Ilham, saya melihat portofolio Anda dan ingin berdiskusi lebih lanjut.",
+      en: "Hello Ilham, I viewed your portfolio and would like to discuss further."
     },
-    github: "https://github.com/username",
-    linkedin: "https://linkedin.com/in/username"
+    github: "https://github.com/IlhamMaulanaCakra",
+    linkedin: "https://www.linkedin.com/in/ilham-maulana-cdn/"
   },
 
   // Daftar Proyek, Thesis, dan Karya (urut tampil sesuai urutan di array ini)
