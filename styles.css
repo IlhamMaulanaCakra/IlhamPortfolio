@@ -315,6 +315,12 @@ button {
   text-decoration: underline;
 }
 
+.sidebar-ext-link svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
 /* Main content */
 .main-content {
   margin-left: var(--sidebar-width);
@@ -655,6 +661,12 @@ button {
 
 .inline-link:hover {
   background: var(--surface-muted);
+}
+
+.inline-link svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 /* Accordion (buka tutup) */
