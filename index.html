@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Personal</title>
+  <meta name="description" content="Portofolio dari Nama Lengkap Anda — Software Engineering, Data Science/AI, dan Riset Akademik." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portofolio Personal" />
+  <meta property="og:description" content="Portofolio dari Nama Lengkap Anda — Software Engineering, Data Science/AI, dan Riset Akademik." />
+  <meta property="og:image" content="/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portofolio Personal" />
+  <meta name="twitter:description" content="Portofolio dari Nama Lengkap Anda — Software Engineering, Data Science/AI, dan Riset Akademik." />
+  <meta name="twitter:image" content="/assets/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/profile.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Lewati ke konten utama</a>
+
+  <!-- Header ringkas khusus mobile / layar sempit -->
+  <header class="mobile-header">
+    <button
+      id="menu-toggle"
+      class="icon-btn hamburger-btn"
+      type="button"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <span class="hamburger-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <a href="#beranda" class="mobile-brand" id="mobile-brand-name">Portofolio</a>
+
+    <div class="mobile-controls">
+      <button id="mobile-lang-toggle" class="chip-btn" type="button" aria-label="Ganti bahasa">ID</button>
+      <button id="mobile-theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema tampilan"></button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-top">
+        <div class="sidebar-identity" id="sidebar-identity"></div>
+        <button
+          id="sidebar-close"
+          class="icon-btn sidebar-close-btn"
+          type="button"
+          aria-label="Tutup menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Halaman portofolio"></nav>
+
+      <div class="sidebar-footer">
+        <div class="control-row">
+          <div class="segmented" role="group" aria-label="Pilihan bahasa">
+            <button type="button" class="seg-btn" data-lang-btn="id">ID</button>
+            <button type="button" class="seg-btn" data-lang-btn="en">EN</button>
+          </div>
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Ganti tema"></button>
+        </div>
+        <div class="sidebar-links" id="sidebar-quick-links"></div>
+      </div>
+    </aside>
+
+    <main id="app-main" class="main-content" tabindex="-1">
+      <noscript>
+        <div class="card">
+          <p>Aktifkan JavaScript untuk menampilkan isi portofolio.</p>
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+    <span id="back-to-top-label">Ke atas</span>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
